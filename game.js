@@ -144,7 +144,7 @@
     var loader = new THREE.GLTFLoader();
     var failed = [];
     eachAsset(function (cat, name) {
-      loader.load('assets/' + cat + '/' + name + '.glb', function (gltf) {
+      loader.load('assets/' + name + '.glb', function (gltf) {
         var root = gltf.scene;
         var box = new THREE.Box3().setFromObject(root);
         var size = box.getSize(new THREE.Vector3());
