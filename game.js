@@ -19,7 +19,7 @@
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -29,9 +29,9 @@
 
   var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 600);
 
-  var hemi = new THREE.HemisphereLight(0xffe6c2, 0x6b5a44, 0.55);
+  var hemi = new THREE.HemisphereLight(0xffe6c2, 0x6b5a44, 0.42);
   scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xffd9a8, 2.1);
+  var sun = new THREE.DirectionalLight(0xffd9a8, 2.6);
   sun.position.set(-38, 55, 28);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -41,7 +41,7 @@
   sun.shadow.normalBias = 0.04;
   scene.add(sun);
   scene.add(sun.target);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.08));
 
   var skyMat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
@@ -245,6 +245,10 @@
     var wZ = entry.size.x * scale;     // along street after rotation
     var dX = entry.size.z * scale;     // depth
     var obj = cloneObj(entry);
+    var tint = new THREE.Color().setHSL(rand(0.055, 0.1), rand(0.28, 0.55), rand(0.52, 0.72));
+    obj.traverse(function (n) {
+      if (n.isMesh && n.material) { n.material = n.material.clone(); n.material.color.copy(tint); }
+    });
     obj.scale.setScalar(scale);
     obj.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
     obj.position.set(side * (FACADE + dX / 2), 0, z0 + wZ / 2);
@@ -597,8 +601,8 @@
 
   function updateCamera(dt) {
     var tx, ty, tz, dist, height, yaw;
-    if (driving) { tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 8.0; height = 3.8; }
-    else { tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 6.4; height = 3.3; }
+    if (driving) { tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 9.2; height = 4.3; }
+    else { tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 7.8; height = 3.9; }
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     var v = new THREE.Vector3(tx - fx * dist, ty + height, tz - fz * dist);
     camPos.lerp(v, 1 - Math.exp(-6 * dt));
@@ -606,7 +610,7 @@
     camPos.z = clamp(camPos.z, -HALF_LEN + 2, HALF_LEN - 2);
     camPos.y = Math.max(camPos.y, 1.7);
     camera.position.copy(camPos);
-    var look = new THREE.Vector3(tx + fx * 2.4, ty + 1.5, tz + fz * 2.4);
+    var look = new THREE.Vector3(tx + fx * 2.6, ty + 1.75, tz + fz * 2.6);
     camLook.lerp(look, 1 - Math.exp(-9 * dt));
     camera.lookAt(camLook);
 
@@ -654,6 +658,8 @@
   camera.position.copy(camPos);
   camera.lookAt(camLook);
   frame();
+
+  window.CAIRO = { player: function () { return playerChar; }, car: function () { return carObj; }, state: function () { return { driving: driving, x: player.x, z: player.z, carX: car.x, carZ: car.z, clip: playerChar && playerChar.current }; } };
 
   loadAll(function () {
     buildWorld();
