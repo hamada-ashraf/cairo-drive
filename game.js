@@ -592,7 +592,7 @@
     var off = 0.45;
     playerChar.obj.position.set(
       car.x + Math.cos(car.yaw) * off,
-      0.42,
+      0.02,
       car.z - Math.sin(car.yaw) * off
     );
     playerChar.obj.rotation.y = car.yaw + MODEL_YAW;
