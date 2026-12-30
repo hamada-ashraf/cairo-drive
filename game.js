@@ -342,7 +342,7 @@
     c.current = name;
   }
 
-  var player = { x: 8.5, z: 52, yaw: 0, phase: 0, speed: 0, stepTimer: 0 };
+  var player = { x: 6.6, z: 51, yaw: 0, phase: 0, speed: 0, stepTimer: 0 };
   var playerChar = null;
   var npcs = [];
   var car = { x: 4.6, z: 48.5, yaw: 0, speed: 0 };
