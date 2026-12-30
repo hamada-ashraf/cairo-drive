@@ -948,8 +948,9 @@
     car.x += -Math.sin(car.yaw) * car.speed * dt;
     car.z += -Math.cos(car.yaw) * car.speed * dt;
 
-    if (car.x < -FACADE + 1.6) { car.x = -FACADE + 1.6; car.speed *= 0.3; }
-    if (car.x > FACADE - 1.6) { car.x = FACADE - 1.6; car.speed *= 0.3; }
+    var CAR_X = ROAD_HALF - 1.0;
+    if (car.x < -CAR_X) { car.x = -CAR_X; car.speed *= 0.55; }
+    if (car.x > CAR_X) { car.x = CAR_X; car.speed *= 0.55; }
     if (car.z < -HALF_LEN + 3) { car.z = -HALF_LEN + 3; car.speed *= 0.2; }
     if (car.z > HALF_LEN - 3) { car.z = HALF_LEN - 3; car.speed *= 0.2; }
 
@@ -970,7 +971,7 @@
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     tmpV.set(tx - fx * dist, ty + height, tz - fz * dist);
     camPos.lerp(tmpV, 1 - Math.exp(-6 * dt));
-    camPos.x = clamp(camPos.x, -(FACADE - 1.3), FACADE - 1.3);
+    camPos.x = clamp(camPos.x, -(FACADE - 2.6), FACADE - 2.6);
     camPos.z = clamp(camPos.z, -HALF_LEN + 2, HALF_LEN - 2);
     camPos.y = Math.max(camPos.y, 1.7);
     camera.position.copy(camPos);
