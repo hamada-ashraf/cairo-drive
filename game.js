@@ -331,7 +331,7 @@
       for (var bi = 0; bi < nb; bi++) {
         var bz = z0 + w * (nb === 1 ? 0.5 : (0.3 + bi * 0.4)) + rand(-0.6, 0.6);
         var bx = fx - side * 0.62;
-        instAdd('slab', bx, y, bz, 1.1, 0.13, 2.2, 0, 0xa89a7d);
+        instAdd('slab', bx, y, bz, 1.0, 0.14, 2.2, 0, 0x998a6d);
         instAdd('rail', bx - side * 0.5, y + 0.42, bz, 0.08, 0.72, 2.2, 0, pick([0x6f6a5e, 0x5c584e, 0x8b8477]));
         instAdd('rail', bx, y + 0.42, bz - 1.08, 1.1, 0.72, 0.07, 0, 0x6f6a5e);
         instAdd('rail', bx, y + 0.42, bz + 1.08, 1.1, 0.72, 0.07, 0, 0x6f6a5e);
@@ -383,7 +383,7 @@
     g.position.set(x, 0, z);
     g.rotation.y = -Math.PI / 2;
     world.add(g);
-    box(1.9, 0.9, 0.95, metal, 0, 0.85, 0, g);
+    box(1.9, 0.9, 0.95, new THREE.MeshLambertMaterial({ color: 0xb0462c }), 0, 0.85, 0, g);
     box(1.9, 0.12, 0.95, darkMetal, 0, 1.32, 0, g);
     var glass = box(1.75, 0.55, 0.85, new THREE.MeshLambertMaterial({ color: 0xcfe2e8, transparent: true, opacity: 0.32 }), 0, 1.66, 0, g);
     var foods = [0xf3e8cc, 0xe4b83f, 0x6b4423, 0xc0392b, 0xe8c98a];
@@ -555,7 +555,7 @@
   }
 
   buildSkyline();
-  buildKoshary(8.7, 43);
+  buildKoshary(9.2, 36);
   buildAhwa(9.0, 31);
   buildMicrobus(-3.6, 14, 0, 0xf2efe4);
   buildMicrobus(3.5, -58, 0, 0xe8e4d6);
@@ -563,6 +563,8 @@
   buildParkedCar(3.7, 34, 0x1f6b4a);
   buildParkedCar(-3.7, 60, 0x2f4f74);
   buildParkedCar(3.7, -20, 0xd8d3c4);
+  buildParkedCar(-3.7, 74, 0x3a6b5a);
+  buildParkedCar(3.7, 6, 0x8a6a2a);
   buildParkedCar(3.6, -86, 0x274b7a);
   buildSignal(7.9, 24, 1);
   buildSignal(-7.9, 20, -1);
@@ -575,14 +577,36 @@
   buildPalm(-9.6, -76);
   buildPalm(-9.6, -80);
 
+  /* ---------------- laundry wires across the street ---------------- */
+  function buildWires() {
+    var wireMat = new THREE.MeshLambertMaterial({ color: 0x2b2724 });
+    var zs = [-84, -46, -12, 22, 58, 92];
+    for (var i = 0; i < zs.length; i++) {
+      var z = zs[i] + rand(-2, 2), y = rand(7.5, 9.5);
+      var wire = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, FACADE * 2, 5), wireMat);
+      wire.rotation.z = Math.PI / 2;
+      wire.position.set(0, y, z);
+      world.add(wire);
+      for (var l = 0; l < 4; l++) {
+        var cl = new THREE.Mesh(new THREE.PlaneGeometry(rand(0.45, 0.8), rand(0.5, 0.9)), new THREE.MeshLambertMaterial({ color: pick(laundryColors), side: THREE.DoubleSide }));
+        cl.position.set(rand(-8, 8), y - 0.5, z + 0.03);
+        world.add(cl);
+      }
+    }
+  }
+  buildWires();
+
   /* ---------------- character ---------------- */
   var skinMat = new THREE.MeshLambertMaterial({ color: 0xc98f63 });
   var shirtMat = new THREE.MeshLambertMaterial({ color: 0x2f4f74 });
   var pantsMat = new THREE.MeshLambertMaterial({ color: 0x27303a });
   var shoeMat = new THREE.MeshLambertMaterial({ color: 0x141414 });
 
-  function buildCharacter() {
+  function buildCharacter(shirtCol, pantsCol, skinCol) {
     var g = new THREE.Group();
+    var shirtMat = new THREE.MeshLambertMaterial({ color: shirtCol || 0x2f4f74 });
+    var pantsMat = new THREE.MeshLambertMaterial({ color: pantsCol || 0x27303a });
+    var skinMat = new THREE.MeshLambertMaterial({ color: skinCol || 0xc98f63 });
     box(0.5, 0.6, 0.3, shirtMat, 0, 1.16, 0, g);
     box(0.52, 0.12, 0.32, new THREE.MeshLambertMaterial({ color: 0x22374f }), 0, 1.42, 0, g);
     var head = new THREE.Mesh(new THREE.SphereGeometry(0.185, 12, 10), skinMat);
@@ -612,6 +636,35 @@
   var chr = buildCharacter();
   world.add(chr.group);
   var player = { x: 8.5, y: 0, z: 52, yaw: 0, phase: 0, speed: 0, stepTimer: 0 };
+
+  var npcs = [];
+  function addNpc(x, z, dir, speed) {
+    var c = buildCharacter(pick([0x8a4b3a, 0x3a5a8a, 0x4a7a52, 0x7a6a3a, 0x5a3a6a, 0x9a7a3a]), pick([0x2a2f36, 0x4a4038, 0x22303a, 0x3b3630]));
+    c.group.scale.set(0.94, 0.94, 0.94);
+    world.add(c.group);
+    npcs.push({ c: c, x: x, z: z, dir: dir, speed: speed, phase: Math.random() * 6 });
+  }
+  addNpc(8.3, 18, 1, 1.25);
+  addNpc(8.7, -14, -1, 1.05);
+  addNpc(9.2, 62, -1, 1.35);
+  addNpc(-8.3, 4, 1, 1.15);
+  addNpc(-8.7, 48, -1, 1.3);
+  addNpc(8.1, -70, 1, 1.0);
+
+  function updateNpcs(dt) {
+    for (var i = 0; i < npcs.length; i++) {
+      var n = npcs[i];
+      n.z += n.dir * n.speed * dt;
+      if (n.z > HALF_LEN - 4) n.z = -HALF_LEN + 4;
+      if (n.z < -HALF_LEN + 4) n.z = HALF_LEN - 4;
+      n.phase += dt * n.speed * 2.3;
+      var sw = Math.sin(n.phase) * 0.5;
+      n.c.legL.rotation.x = sw; n.c.legR.rotation.x = -sw;
+      n.c.armL.rotation.x = -sw * 0.8; n.c.armR.rotation.x = sw * 0.8;
+      n.c.group.position.set(n.x, groundY(n.x), n.z);
+      n.c.group.rotation.y = n.dir > 0 ? Math.PI : 0;
+    }
+  }
 
   /* ---------------- drivable car ---------------- */
   function buildCar() {
@@ -904,15 +957,15 @@
   function updateCamera(dt) {
     var tx, ty, tz, dist, height, yaw;
     if (driving) {
-      tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 7.0; height = 3.3;
+      tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 7.8; height = 3.7;
     } else {
-      tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 5.4; height = 2.95;
+      tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 6.6; height = 3.4;
     }
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     tmpV.set(tx - fx * dist, ty + height, tz - fz * dist);
     camPos.lerp(tmpV, 1 - Math.exp(-6 * dt));
     camera.position.copy(camPos);
-    tmpV.set(tx + fx * 2.2, ty + 1.15, tz + fz * 2.2);
+    tmpV.set(tx + fx * 2.4, ty + 1.45, tz + fz * 2.4);
     camLook.lerp(tmpV, 1 - Math.exp(-9 * dt));
     camera.lookAt(camLook);
   }
@@ -944,6 +997,7 @@
     var dt = Math.min(clock.getDelta(), 0.05);
     if (!started) { renderer.render(scene, camera); return; }
     if (driving) updateCar(dt); else updatePlayer(dt);
+    updateNpcs(dt);
     updateCamera(dt);
     updateHud();
     sky.position.set(camera.position.x, 0, camera.position.z);
