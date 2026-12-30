@@ -15,7 +15,7 @@
 
   /* ---------------- renderer ---------------- */
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -245,7 +245,7 @@
     var wZ = entry.size.x * scale;     // along street after rotation
     var dX = entry.size.z * scale;     // depth
     var obj = cloneObj(entry);
-    var tint = new THREE.Color().setHSL(rand(0.055, 0.1), rand(0.28, 0.55), rand(0.52, 0.72));
+    var tint = new THREE.Color().setHSL(rand(0.05, 0.095), rand(0.35, 0.62), rand(0.42, 0.62));
     obj.traverse(function (n) {
       if (n.isMesh && n.material) { n.material = n.material.clone(); n.material.color.copy(tint); }
     });
@@ -360,8 +360,8 @@
     carObj = c.obj; carWheels = c.wheels; carScale = c.scale;
     obstacles.pop(); // drivable car is not a static obstacle
     // parked
-    makeCar('van', -3.7, 14, Math.PI, 2.75 * 1.45);
-    makeCar('taxi', 3.7, -18, 0, 2.55 * 1.2);
+    makeCar('van', -3.7, 30, Math.PI, 2.75 * 1.45);
+    makeCar('taxi', 3.7, 22, 0, 2.55 * 1.2);
     makeCar('hatchback-sports', -3.7, 62, Math.PI, 2.55 * 1.15);
     makeCar('van', 3.7, -64, 0, 2.75 * 1.45);
     makeCar('taxi', -3.7, -92, Math.PI, 2.55 * 1.2);
@@ -372,7 +372,7 @@
 
     // pedestrians
     var names = ['character-male-c', 'character-female-a', 'character-female-c', 'character-male-a'];
-    var spots = [[8.3, 18, 1], [8.8, -14, -1], [9.2, 66, -1], [-8.3, 4, 1], [-8.8, 48, -1], [8.2, -74, 1]];
+    var spots = [[8.3, 40, 1], [8.8, 24, -1], [9.2, 66, -1], [-8.3, 44, 1], [-8.8, 6, -1], [8.2, -14, 1], [-8.4, -40, 1]];
     for (var i = 0; i < spots.length; i++) {
       var n = makeChar(names[i % names.length], spots[i][0], spots[i][1], spots[i][2] > 0 ? Math.PI : 0, 1.74);
       n.dir = spots[i][2];
