@@ -22,20 +22,20 @@
 
   var HAZE = 0xd9c6a4;
   var scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(HAZE, 40, 175);
+  scene.fog = new THREE.Fog(HAZE, 55, 215);
 
   var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 600);
 
-  scene.add(new THREE.HemisphereLight(0xffe9c9, 0x6b5a44, 0.95));
-  var sun = new THREE.DirectionalLight(0xffd7a0, 1.05);
+  scene.add(new THREE.HemisphereLight(0xffe3bd, 0x6a5842, 0.5));
+  var sun = new THREE.DirectionalLight(0xffd39a, 0.92);
   sun.position.set(-35, 55, 25);
   scene.add(sun);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.07));
 
   // sky dome (gradient)
   var skyMat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: new THREE.Color(0x7fa8cc) }, bot: { value: new THREE.Color(0xefd9b0) } },
+    uniforms: { top: { value: new THREE.Color(0x5b8dbb) }, bot: { value: new THREE.Color(0xe8cfa4) } },
     vertexShader: 'varying float h; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); h = normalize(wp.xyz).y; gl_Position = projectionMatrix * viewMatrix * wp; }',
     fragmentShader: 'uniform vec3 top; uniform vec3 bot; varying float h; void main(){ float t = clamp(h*1.5+0.22,0.0,1.0); gl_FragColor = vec4(mix(bot,top,t),1.0); }'
   });
@@ -65,7 +65,7 @@
 
   var asphaltTex = (function () {
     var c = cvs(256, 256), x = c.getContext('2d');
-    x.fillStyle = '#3c3b39'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = '#2e2d2b'; x.fillRect(0, 0, 256, 256);
     noise(x, 256, 256, 5000, 0.14);
     for (var i = 0; i < 14; i++) {
       x.fillStyle = 'rgba(28,28,28,' + (0.10 + Math.random() * 0.16).toFixed(2) + ')';
@@ -83,7 +83,7 @@
 
   var pavingTex = (function () {
     var c = cvs(256, 256), x = c.getContext('2d');
-    x.fillStyle = '#b7ae9d'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = '#b1a48a'; x.fillRect(0, 0, 256, 256);
     noise(x, 256, 256, 2600, 0.16);
     x.strokeStyle = 'rgba(120,112,98,.55)'; x.lineWidth = 2;
     for (var i = 0; i <= 256; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); }
@@ -268,7 +268,7 @@
 
   /* ---------------- buildings ---------------- */
   var facadeTexes = [];
-  var bases = ['#d8c7a6', '#cdb894', '#c4a98a', '#ded0b4', '#c9b393', '#bfae95'];
+  var bases = ['#cbb691', '#c0a67f', '#b99c77', '#d2c19c', '#bda98a', '#b09c80'];
   for (var fi = 0; fi < 6; fi++) facadeTexes.push(facadeTex(5 + (fi % 4), 3 + (fi % 2), bases[fi]));
 
   var laundryColors = [0xd45b4a, 0x4a86c8, 0xe8d7a8, 0x63b57a, 0xe08ab0, 0xf0f0e6];
@@ -291,6 +291,13 @@
     sign.rotation.y = ry;
     world.add(sign);
 
+    var hang = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.78), new THREE.MeshBasicMaterial({ map: signTex(shop[0], ''), side: THREE.DoubleSide }));
+    hang.position.set(fx - side * 1.0, 4.15, zc + sw2 * 0.42);
+    world.add(hang);
+    var bar = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.05, 0.05), darkMetal);
+    bar.position.set(fx - side * 0.5, 4.58, zc + sw2 * 0.42);
+    world.add(bar);
+
     var col = pick(AWNING);
     var awn = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.09, Math.min(sw2 * 0.96, 7)), new THREE.MeshLambertMaterial({ map: awningTex(col) }));
     awn.position.set(fx - side * 0.62, 3.02, zc);
@@ -302,7 +309,7 @@
     var h = rand(11, 28);
     var fx = side * FACADE;
     var tex = pick(facadeTexes);
-    var tint = new THREE.Color().setHSL(rand(0.07, 0.11), rand(0.05, 0.22), rand(0.66, 0.86));
+    var tint = new THREE.Color().setHSL(rand(0.06, 0.11), rand(0.10, 0.30), rand(0.52, 0.72));
     var b = new THREE.Mesh(new THREE.BoxGeometry(depth, h, w), new THREE.MeshLambertMaterial({ map: tex, color: tint }));
     b.position.set(fx + side * depth / 2, h / 2, z0 + w / 2);
     world.add(b);
@@ -324,10 +331,10 @@
       for (var bi = 0; bi < nb; bi++) {
         var bz = z0 + w * (nb === 1 ? 0.5 : (0.3 + bi * 0.4)) + rand(-0.6, 0.6);
         var bx = fx - side * 0.62;
-        instAdd('slab', bx, y, bz, 1.25, 0.12, 2.2, 0, 0xcfc3ab);
-        instAdd('rail', bx - side * 0.56, y + 0.42, bz, 0.08, 0.72, 2.2, 0, pick([0x8a8578, 0x6f6a5e, 0xa39c8a]));
-        instAdd('rail', bx, y + 0.42, bz - 1.08, 1.2, 0.72, 0.07, 0, 0x8a8578);
-        instAdd('rail', bx, y + 0.42, bz + 1.08, 1.2, 0.72, 0.07, 0, 0x8a8578);
+        instAdd('slab', bx, y, bz, 1.1, 0.13, 2.2, 0, 0xa89a7d);
+        instAdd('rail', bx - side * 0.5, y + 0.42, bz, 0.08, 0.72, 2.2, 0, pick([0x6f6a5e, 0x5c584e, 0x8b8477]));
+        instAdd('rail', bx, y + 0.42, bz - 1.08, 1.1, 0.72, 0.07, 0, 0x6f6a5e);
+        instAdd('rail', bx, y + 0.42, bz + 1.08, 1.1, 0.72, 0.07, 0, 0x6f6a5e);
         if (Math.random() < 0.75) {
           for (var l = 0; l < 3; l++) {
             instAdd('laundry', bx - side * 0.5, y + 0.72, bz + rand(-0.8, 0.8), rand(0.3, 0.55), rand(0.4, 0.7), 1, side > 0 ? -Math.PI / 2 : Math.PI / 2, pick(laundryColors));
@@ -548,11 +555,14 @@
   }
 
   buildSkyline();
-  buildKoshary(8.7, 34);
-  buildAhwa(9.0, -4);
+  buildKoshary(8.7, 43);
+  buildAhwa(9.0, 31);
   buildMicrobus(-3.6, 14, 0, 0xf2efe4);
   buildMicrobus(3.5, -58, 0, 0xe8e4d6);
   buildParkedCar(-3.7, -34, 0x9c2b21);
+  buildParkedCar(3.7, 34, 0x1f6b4a);
+  buildParkedCar(-3.7, 60, 0x2f4f74);
+  buildParkedCar(3.7, -20, 0xd8d3c4);
   buildParkedCar(3.6, -86, 0x274b7a);
   buildSignal(7.9, 24, 1);
   buildSignal(-7.9, 20, -1);
@@ -896,7 +906,7 @@
     if (driving) {
       tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 7.0; height = 3.3;
     } else {
-      tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 4.5; height = 2.5;
+      tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 5.4; height = 2.95;
     }
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     tmpV.set(tx - fx * dist, ty + height, tz - fz * dist);
