@@ -255,14 +255,14 @@
     world.add(obj);
     addSignPlane(side, z0 + wZ / 2, wZ);
     // awning prop on some buildings
-    if (!isSky && Math.random() < 0.55) {
+    if (!isSky && Math.random() < 0.4) {
       var a = M.props['detail-awning'];
       if (a) {
         var aw = cloneObj(a);
-        var s2 = 9.0;
+        var s2 = 4.2;
         aw.scale.setScalar(s2);
         aw.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
-        aw.position.set(side * (FACADE - 0.55), 3.0, z0 + wZ / 2 + rand(-2, 2));
+        aw.position.set(side * (FACADE - 0.3), 3.15, z0 + wZ / 2 + rand(-2, 2));
         world.add(aw);
       }
     }
