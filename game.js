@@ -374,7 +374,7 @@
     var names = ['character-male-c', 'character-female-a', 'character-female-c', 'character-male-a'];
     var spots = [[8.3, 40, 1], [8.8, 24, -1], [9.2, 66, -1], [-8.3, 44, 1], [-8.8, 6, -1], [8.2, -14, 1], [-8.4, -40, 1]];
     for (var i = 0; i < spots.length; i++) {
-      var n = makeChar(names[i % names.length], spots[i][0], spots[i][1], spots[i][2] > 0 ? Math.PI : 0, 1.74);
+      var n = makeChar(names[i % names.length], spots[i][0], spots[i][1], spots[i][2] > 0 ? 0 : Math.PI, 1.74);
       n.dir = spots[i][2];
       n.speed = rand(1.0, 1.5);
       n.phase = Math.random() * 6;
@@ -387,6 +387,7 @@
     for (var i = 0; i < npcs.length; i++) {
       var n = npcs[i];
       n.obj.position.z += n.dir * n.speed * dt;
+      n.obj.position.y = groundY(n.obj.position.x);
       if (n.obj.position.z > HALF_LEN - 4) n.obj.position.z = -HALF_LEN + 4;
       if (n.obj.position.z < -HALF_LEN + 4) n.obj.position.z = HALF_LEN - 4;
       n.mixer.update(dt);
