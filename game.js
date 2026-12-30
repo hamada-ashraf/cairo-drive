@@ -20,7 +20,7 @@
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -30,9 +30,9 @@
   var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 700);
 
   /* ---------------- lights ---------------- */
-  var hemi = new THREE.HemisphereLight(0xcfe0f0, 0x8a7358, 0.35);
+  var hemi = new THREE.HemisphereLight(0xcfe0f0, 0x8a7358, 0.42);
   scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xffe0b4, 2.2);
+  var sun = new THREE.DirectionalLight(0xffdfb0, 1.95);
   sun.position.set(-45, 60, 30);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -59,8 +59,8 @@
   }
   var texAsphalt = loadTex('assets/tex/asphalt.jpg', 3, 24);
   var texPaving = loadTex('assets/tex/paving.jpg', 3, 36);
-  var texPlaster = loadTex('assets/tex/plaster.jpg', 2, 2);
-  var texBricks = loadTex('assets/tex/bricks.jpg', 2, 2);
+  var texPlaster = loadTex('assets/tex/plaster.jpg', 3, 5);
+  var texBricks = loadTex('assets/tex/bricks.jpg', 4, 6);
 
   // sky + environment from the HDRI (converted to equirect jpg)
   var skyTex = new THREE.TextureLoader().load('assets/tex/sky.jpg', function () {
@@ -196,11 +196,12 @@
 
   /* ---------------- buildings (textured, with real details) ---------------- */
   var WALLS = [
-    new THREE.MeshStandardMaterial({ map: texPlaster, color: 0xe4d3b4, roughness: 0.92 }),
-    new THREE.MeshStandardMaterial({ map: texPlaster, color: 0xd6bb95, roughness: 0.92 }),
-    new THREE.MeshStandardMaterial({ map: texBricks, color: 0xc9a98a, roughness: 0.95 }),
-    new THREE.MeshStandardMaterial({ map: texBricks, color: 0xb08268, roughness: 0.95 }),
-    new THREE.MeshStandardMaterial({ map: texPlaster, color: 0xcfc3ab, roughness: 0.92 })
+    new THREE.MeshStandardMaterial({ map: loadTex('assets/tex/plaster.jpg', 3, 5), color: 0xd9b483, roughness: 0.93 }),
+    new THREE.MeshStandardMaterial({ map: loadTex('assets/tex/plaster.jpg', 3.5, 6), color: 0xc79a63, roughness: 0.93 }),
+    new THREE.MeshStandardMaterial({ map: loadTex('assets/tex/bricks.jpg', 4, 7), color: 0xb9795a, roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ map: loadTex('assets/tex/bricks.jpg', 4.5, 7), color: 0xa8724f, roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ map: loadTex('assets/tex/plaster.jpg', 3, 5), color: 0xcaa981, roughness: 0.93 }),
+    new THREE.MeshStandardMaterial({ map: loadTex('assets/tex/plaster.jpg', 2.5, 4), color: 0xe0c9a4, roughness: 0.93 })
   ];
   var LAUNDRY = [0xb8463a, 0x3f6f9e, 0xd8c79a, 0x5f8f5a, 0xb06a86, 0xe8e4d8];
 
