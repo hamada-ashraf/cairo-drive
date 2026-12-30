@@ -37,8 +37,11 @@
   #overlay h1{margin:0;font-size:30px;letter-spacing:1px}
   #overlay p{margin:0;font-size:13px;line-height:1.8;opacity:.85;max-width:330px}
   #start{margin-top:10px;font:inherit;font-size:17px;font-weight:700;padding:14px 44px;border-radius:16px;
-    border:1px solid rgba(246,233,207,.35);background:#c43a2a;color:#fff8ea}
-  #loading{font-size:12px;opacity:.55;min-height:16px}
+    border:1px solid rgba(246,233,207,.35);background:#c43a2a;color:#fff8ea;display:none}
+  #start.on{display:block}
+  #barwrap{width:220px;height:6px;border-radius:6px;background:rgba(246,233,207,.18);overflow:hidden;margin-top:6px}
+  #bar{height:100%;width:0%;background:#e8b464;transition:width .2s}
+  #loading{font-size:12px;opacity:.6;min-height:16px}
 </style>
 </head>
 <body>
@@ -54,11 +57,14 @@
 </div>
 <div id="overlay">
   <h1>شارع القاهرة</h1>
-  <p>امشي في الشارع، اركب العربية، ولفّ في القاهرة.<br>عصا التحكم تحت على الشمال، والزراير على اليمين.</p>
+  <p>امشي في الشارع، اركب العربية، ولفّ في القاهرة.</p>
+  <div id="barwrap"><div id="bar"></div></div>
+  <div id="loading">بيتحمّل الموديلات…</div>
   <button id="start">ابدأ</button>
-  <div id="loading">بيتحمّل…</div>
 </div>
 <script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="SkeletonUtils.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
