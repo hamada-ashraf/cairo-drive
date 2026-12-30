@@ -403,6 +403,12 @@
     g.add(sign);
     box(0.08, 0.6, 0.08, darkMetal, -0.6, 2.0, 0, g);
     box(0.08, 0.6, 0.08, darkMetal, 0.6, 2.0, 0, g);
+    var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), darkMetal);
+    pole.position.set(0, 1.3, 0); g.add(pole);
+    var umb = new THREE.Mesh(new THREE.ConeGeometry(1.35, 0.55, 10), new THREE.MeshLambertMaterial({ color: 0xd0402c }));
+    umb.position.set(0, 2.55, 0); g.add(umb);
+    var umb2 = new THREE.Mesh(new THREE.ConeGeometry(1.2, 0.4, 10), new THREE.MeshLambertMaterial({ color: 0xf2e8cf }));
+    umb2.position.set(0, 2.72, 0); g.add(umb2);
     obstacles.push({ x: x, z: z, r: 1.5 });
   }
 
@@ -704,7 +710,7 @@
 
   var carMesh = buildCar();
   world.add(carMesh.group);
-  var car = { x: 3.3, z: 46, yaw: 0, speed: 0 };
+  var car = { x: 4.6, z: 48.5, yaw: 0, speed: 0 };
 
   /* ---------------- audio ---------------- */
   var Snd = {
@@ -942,8 +948,8 @@
     car.x += -Math.sin(car.yaw) * car.speed * dt;
     car.z += -Math.cos(car.yaw) * car.speed * dt;
 
-    if (car.x < -FACADE + 1.2) { car.x = -FACADE + 1.2; car.speed *= 0.3; }
-    if (car.x > FACADE - 1.2) { car.x = FACADE - 1.2; car.speed *= 0.3; }
+    if (car.x < -FACADE + 1.6) { car.x = -FACADE + 1.6; car.speed *= 0.3; }
+    if (car.x > FACADE - 1.6) { car.x = FACADE - 1.6; car.speed *= 0.3; }
     if (car.z < -HALF_LEN + 3) { car.z = -HALF_LEN + 3; car.speed *= 0.2; }
     if (car.z > HALF_LEN - 3) { car.z = HALF_LEN - 3; car.speed *= 0.2; }
 
@@ -964,6 +970,9 @@
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     tmpV.set(tx - fx * dist, ty + height, tz - fz * dist);
     camPos.lerp(tmpV, 1 - Math.exp(-6 * dt));
+    camPos.x = clamp(camPos.x, -(FACADE - 1.3), FACADE - 1.3);
+    camPos.z = clamp(camPos.z, -HALF_LEN + 2, HALF_LEN - 2);
+    camPos.y = Math.max(camPos.y, 1.7);
     camera.position.copy(camPos);
     tmpV.set(tx + fx * 2.4, ty + 1.45, tz + fz * 2.4);
     camLook.lerp(tmpV, 1 - Math.exp(-9 * dt));
