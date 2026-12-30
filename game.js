@@ -29,19 +29,20 @@
 
   var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 600);
 
-  var hemi = new THREE.HemisphereLight(0xffe6c2, 0x6b5a44, 0.42);
+  var hemi = new THREE.HemisphereLight(0xffe6c2, 0x7a6a52, 0.72);
   scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xffd9a8, 2.6);
+  var sun = new THREE.DirectionalLight(0xffd9a8, 1.75);
   sun.position.set(-38, 55, 28);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   var sc = sun.shadow.camera;
   sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 1; sc.far = 160;
   sun.shadow.bias = -0.0012;
-  sun.shadow.normalBias = 0.04;
+  sun.shadow.normalBias = 0.05;
+  sun.shadow.radius = 4;
   scene.add(sun);
   scene.add(sun.target);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.08));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
 
   var skyMat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
@@ -516,11 +517,13 @@
       player.z = car.z + Math.sin(car.yaw) * 2.0;
       player.yaw = car.yaw;
       playerChar.obj.position.set(player.x, groundY(player.x), player.z);
+      playerChar.obj.visible = true;
       playClip(playerChar, 'idle', 0.2);
     } else if (nearCar()) {
       driving = true;
       car.speed = 0;
       playClip(playerChar, 'drive', 0.2);
+      playerChar.obj.visible = false;
     }
   }
   ctxBtn.addEventListener('click', toggleCar);
@@ -602,16 +605,16 @@
 
   function updateCamera(dt) {
     var tx, ty, tz, dist, height, yaw;
-    if (driving) { tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 9.2; height = 4.3; }
-    else { tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 7.8; height = 3.9; }
+    if (driving) { tx = car.x; ty = 0; tz = car.z; yaw = car.yaw; dist = 10.4; height = 4.9; }
+    else { tx = player.x; ty = groundY(player.x); tz = player.z; yaw = 0; dist = 9.0; height = 4.3; }
     var fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     var v = new THREE.Vector3(tx - fx * dist, ty + height, tz - fz * dist);
     camPos.lerp(v, 1 - Math.exp(-6 * dt));
-    camPos.x = clamp(camPos.x, -(FACADE - 2.6), FACADE - 2.6);
+    camPos.x = clamp(camPos.x, -7.4, 7.4);
     camPos.z = clamp(camPos.z, -HALF_LEN + 2, HALF_LEN - 2);
     camPos.y = Math.max(camPos.y, 1.7);
     camera.position.copy(camPos);
-    var look = new THREE.Vector3(tx + fx * 2.6, ty + 1.75, tz + fz * 2.6);
+    var look = new THREE.Vector3(tx + fx * 2.8, ty + 1.9, tz + fz * 2.8);
     camLook.lerp(look, 1 - Math.exp(-9 * dt));
     camera.lookAt(camLook);
 
@@ -632,10 +635,10 @@
       if (nearCar()) {
         ctxBtn.textContent = 'اركب';
         ctxBtn.classList.add('on');
-        hintEl.textContent = 'اضغط اركب (أو حرف E)';
+        hintEl.textContent = 'اضغط اركب';
       } else {
         ctxBtn.classList.remove('on');
-        hintEl.textContent = 'اسحب العصا للمشي · Shift للجري';
+        hintEl.textContent = 'اسحب العصا للمشي';
       }
     }
   }
@@ -672,7 +675,7 @@
       $('overlay').style.display = 'none';
       Snd.init();
       try { if (Snd.ctx && Snd.ctx.state === 'suspended') Snd.ctx.resume(); } catch (e) { }
-      hintEl.textContent = 'اسحب العصا للمشي · Shift للجري';
+      hintEl.textContent = 'اسحب العصا للمشي';
     });
   });
 })();
