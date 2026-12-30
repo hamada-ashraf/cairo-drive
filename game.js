@@ -124,9 +124,9 @@
       laundry: new THREE.PlaneGeometry(1, 1)
     };
     var MATS = {
-      glass: new THREE.MeshStandardMaterial({ color: 0x1b2429, roughness: 0.12, metalness: 0.75, envMapIntensity: 1.4 }),
-      frame: new THREE.MeshStandardMaterial({ color: 0xd8d2c4, roughness: 0.85 }),
-      slab: new THREE.MeshStandardMaterial({ color: 0xb9ac95, roughness: 0.9 }),
+      glass: new THREE.MeshStandardMaterial({ color: 0x0e1519, roughness: 0.28, metalness: 0.45, envMapIntensity: 0.55 }),
+      frame: new THREE.MeshStandardMaterial({ color: 0xb0a086, roughness: 0.9 }),
+      slab: new THREE.MeshStandardMaterial({ color: 0x9c8a6e, roughness: 0.92 }),
       rail: new THREE.MeshStandardMaterial({ color: 0x3b3a36, roughness: 0.6, metalness: 0.5 }),
       railSide: new THREE.MeshStandardMaterial({ color: 0x3b3a36, roughness: 0.6, metalness: 0.5 }),
       ac: new THREE.MeshStandardMaterial({ color: 0xd7d4c9, roughness: 0.7, metalness: 0.2 }),
@@ -166,7 +166,7 @@
     road.receiveShadow = true;
     world.add(road);
 
-    var paveMat = new THREE.MeshStandardMaterial({ map: texPaving, roughness: 0.88, envMapIntensity: 0.3 });
+    var paveMat = new THREE.MeshStandardMaterial({ map: texPaving, color: 0xa89680, roughness: 0.9, envMapIntensity: 0.25 });
     for (var i = 0; i < 2; i++) {
       var s = i === 0 ? 1 : -1;
       var sw = new THREE.Mesh(new THREE.BoxGeometry(WALK, 0.2, HALF_LEN * 2), paveMat);
@@ -237,7 +237,7 @@
     }
 
     var floors = Math.max(3, Math.floor((h - 3.6) / 3.0));
-    var cols = Math.max(1, Math.floor(w / 2.4));
+    var cols = Math.max(1, Math.floor(w / 3.1));
     var faceX = side * FACADE;
     var ry = side > 0 ? -Math.PI / 2 : Math.PI / 2;
     for (var f = 0; f < floors; f++) {
@@ -406,9 +406,9 @@
     buildWires();
     buildInstances();
 
-    var c = makeCar('sedan', car.x, car.z, 0, 2.55 * 1.2);
+    var c = makeCar('van', car.x, car.z, 0, 2.75 * 1.4);
     if (c) { carObj = c.obj; carWheels = c.wheels; }
-    makeCar('van', -3.7, 30, Math.PI, 2.75 * 1.45);
+    makeCar('sedan', -3.7, 30, Math.PI, 2.55 * 1.2);
     makeCar('taxi', 3.7, 22, 0, 2.55 * 1.2);
     makeCar('hatchback-sports', -3.7, 62, Math.PI, 2.55 * 1.15);
     makeCar('van', 3.7, -64, 0, 2.75 * 1.45);
@@ -549,7 +549,7 @@
   var started = false;
 
   function groundY(x) { return Math.abs(x) > ROAD_HALF ? 0.2 : 0; }
-  function nearCar() { return Math.hypot(player.x - car.x, player.z - car.z) < 3.8; }
+  function nearCar() { return Math.hypot(player.x - car.x, player.z - car.z) < 4.3; }
 
   function toggleCar() {
     if (!started) return;
