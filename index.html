@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1512">
+<title>شارع القاهرة — ديمو</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b1512;
+    font-family:Tahoma,"Noto Naskh Arabic","Segoe UI",Arial,sans-serif;color:#f6e9cf;
+    touch-action:none;overscroll-behavior:none;user-select:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .tag{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;font-size:12px;
+    background:rgba(20,15,12,.45);padding:5px 10px;border-radius:20px;
+    border:1px solid rgba(246,233,207,.18)}
+  #hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));
+    font-size:12px;opacity:.9;background:rgba(20,15,12,.45);padding:6px 12px;border-radius:20px;
+    white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+  #stick{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));
+    width:132px;height:132px;border-radius:50%;pointer-events:auto;
+    background:radial-gradient(circle,rgba(246,233,207,.16),rgba(246,233,207,.05));
+    border:1px solid rgba(246,233,207,.22)}
+  #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+    background:rgba(246,233,207,.5);border:1px solid rgba(255,255,255,.5);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  #btns{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:auto}
+  button.act{font:inherit;font-size:15px;font-weight:700;padding:12px 20px;border-radius:16px;
+    border:1px solid rgba(246,233,207,.35);background:rgba(196,58,42,.88);color:#fff8ea;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);display:none}
+  button.act.on{display:block}
+  #horn{background:rgba(20,15,12,.62)}
+  #overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:12px;text-align:center;padding:26px;
+    background:radial-gradient(120% 90% at 50% 15%,#3b2b1d,#120d0a 72%)}
+  #overlay h1{margin:0;font-size:30px;letter-spacing:1px}
+  #overlay p{margin:0;font-size:13px;line-height:1.8;opacity:.85;max-width:330px}
+  #start{margin-top:10px;font:inherit;font-size:17px;font-weight:700;padding:14px 44px;border-radius:16px;
+    border:1px solid rgba(246,233,207,.35);background:#c43a2a;color:#fff8ea}
+  #loading{font-size:12px;opacity:.55;min-height:16px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="tag">شارع القاهرة · ديمو</div>
+  <div id="hint">اسحب العصا للمشي · اقترب من العربية واركبها</div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns">
+    <button class="act" id="ctxBtn">اركب</button>
+    <button class="act" id="horn">كلاكس</button>
+  </div>
+</div>
+<div id="overlay">
+  <h1>شارع القاهرة</h1>
+  <p>امشي في الشارع، اركب العربية، ولفّ في القاهرة.<br>عصا التحكم تحت على الشمال، والزراير على اليمين.</p>
+  <button id="start">ابدأ</button>
+  <div id="loading">بيتحمّل…</div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
